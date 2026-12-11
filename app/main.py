@@ -29,6 +29,8 @@ SALES_DB: dict[str, dict] = {}
 
 SALARY_DB: dict = {}
 
+ACHIEVEMENTS_DB: dict = {}
+
 MAX_ACTIVE_EMPLOYEES = 5
 
 # 1. Ограничиваем возможные значения статуса
@@ -297,6 +299,9 @@ async def delete_employee(employee_id: str):
 # 2. Обновляем рендер страницы: передаём только НЕ уволенных сотрудников и текущий график
 @app.get("/schedule", response_class=HTMLResponse)
 async def schedule_page(request: Request):
+
+    print(EMPLOYEES_DB)
+
     active_employees = get_active_employees()
     return templates.TemplateResponse(
         request=request,
@@ -521,6 +526,8 @@ async def generate_salary():
         "total_company_percent": total_company_percent,
         "company_sales_bonus": company_sales_bonus,
     }
+
+    print(result)
 
     SALARY_DB.clear()
     SALARY_DB.update(result)

@@ -8,7 +8,7 @@
         <button type="button" id="generate-sales-btn" class="btn-save-schedule">Сформировать</button>
     </div>
 
-    {% set has_sales = sales|length > 0 %}
+    {% set has_sales = employees|length > 0 and (employees.keys()|list|first in sales) %}
     <div id="sales-tables-wrapper" {% if not has_sales %}style="display: none;"{% endif %}>
 
         <!-- Таблица 1: План продаж -->

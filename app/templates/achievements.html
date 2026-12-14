@@ -1,8 +1,59 @@
 {% extends 'base.html' %}
-
 {% block title %}Достижения{% endblock %}
 
 {% block content %}
-Это страница достижений
+<div class="container-schedule">
+    <div class="sales-header">
+        <h2>Достижения сотрудников</h2>
+        <button type="button" id="generate-achievements-btn" class="btn-save-schedule">Сформировать</button>
+    </div>
 
+    {% set has_data = achievements|length > 0 %}
+    <div id="achievements-wrapper" style="display: {{ 'block' if has_data else 'none' }};">
+        <div class="achievements-grid">
+            
+            <div class="achievement-card achievement-good">
+                <h3>Лидеры продаж</h3>
+                <ul id="top-sales-list">
+                    {% for name in achievements.get('top_sales', []) %}<li>{{ name }}</li>{% endfor %}
+                </ul>
+            </div>
+            
+            <div class="achievement-card achievement-bad">
+                <h3>Аутсайдеры</h3>
+                <ul id="low-sales-list">
+                    {% for name in achievements.get('low_sales', []) %}<li>{{ name }}</li>{% endfor %}
+                </ul>
+            </div>
+            
+            <div class="achievement-card achievement-good">
+                <h3>Наши трудоголики</h3>
+                <ul id="top-hours-list">
+                    {% for name in achievements.get('top_hours', []) %}<li>{{ name }}</li>{% endfor %}
+                </ul>
+            </div>
+
+            <div class="achievement-card achievement-bad">
+                <h3>Бездельники</h3>
+                <ul id="low-hours-list">
+                    {% for name in achievements.get('low_hours', []) %}<li>{{ name }}</li>{% endfor %}
+                </ul>
+            </div>
+            
+            <!-- Блок кадровых изменений на всю ширину -->
+            <div class="achievement-card achievement-hr">
+                <h3>Кадровые изменения</h3>
+                <ul id="hr-changes-list">
+                    {% for change in achievements.get('hr_changes', []) %}
+                        <li>{{ change }}</li>
+                    {% else %}
+                        <li class="empty-msg">Кадровых изменений по итогам периода нет</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/achievements.js"></script>
 {% endblock %}
